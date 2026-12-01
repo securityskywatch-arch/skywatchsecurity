@@ -11,7 +11,7 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 import { blogPosts } from "@/lib/blog";
 import { reviews } from "@/lib/reviews";
 import { withCanonical } from "@/lib/pageMetadata";
-import { getServiceBySlug } from "@/lib/services";
+import { getServiceBySlug, services } from "@/lib/services";
 import { publicLiabilityCoverText } from "@/lib/siteContact";
 
 const featuredSlugs = [
@@ -27,12 +27,10 @@ const featuredSlugs = [
 
 const featured = featuredSlugs.map((slug) => getServiceBySlug(slug)).filter((s) => s != null);
 
-function HomePage({ searchParams }) {
-  const heroSent = searchParams?.hero_sent;
-
+function HomePage() {
   return (
     <main id="main-content" tabIndex={-1} className="flex min-w-0 flex-1 flex-col overflow-x-clip focus:outline-none">
-      <Hero heroSent={heroSent} />
+      <Hero />
       <WelcomeSection />
 
       {/* Core Value Pillars */}
@@ -128,7 +126,7 @@ function HomePage({ searchParams }) {
                 href="/services"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-primary/50 px-5 py-2.5 text-sm font-semibold text-[#5c3d06] transition hover:bg-primary hover:text-[#141414] dark:text-accent dark:hover:text-base"
               >
-                Browse All 18 Services in Catalogue
+                Browse All {services.length} Services in Catalogue
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

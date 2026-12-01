@@ -76,7 +76,7 @@ function Footer() {
           /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/about", className: footerLinkClass, children: "About us" }) }),
           /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/standards", className: footerLinkClass, children: "Our standards" }) }),
           /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/about/policies", className: footerLinkClass, children: "Policies" }) }),
-          /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/accreditation", className: footerLinkClass, children: "Compliance" }) }),
+          /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/compliance", className: footerLinkClass, children: "Compliance" }) }),
           /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/recruitment", className: footerLinkClass, children: "Recruitment" }) }),
           /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(FooterNavLink, { href: "/contact", className: footerLinkClass, children: "Contact" }) })
         ] })

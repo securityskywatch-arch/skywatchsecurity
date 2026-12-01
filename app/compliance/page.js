@@ -27,7 +27,7 @@ const metadata = withCanonical({
   description: publicLiability
     ? `SkyWatch Security Ltd: 24/7 operations desk, pre-deployment checks, ${publicLiability}, health and safety surveys, and UK GDPR handling.`
     : "SkyWatch Security Ltd: 24/7 operations desk, pre-deployment checks, health and safety surveys, and UK GDPR handling."
-}, "/accreditation");
+}, "/compliance");
 
 const items = [
   {
@@ -92,10 +92,10 @@ const highlightStats = [
     : [])
 ];
 
-function AccreditationPage() {
+function CompliancePage() {
   const breadcrumbsLd = breadcrumbList([
     { name: "Home", item: SITE },
-    { name: "Compliance and Operating Practices", item: `${SITE}/accreditation` }
+    { name: "Compliance and Operating Practices", item: `${SITE}/compliance` }
   ]);
   const faqLd = aboutFaqPage(insuranceFaqs);
 
@@ -231,4 +231,4 @@ function AccreditationPage() {
   );
 }
 
-export { AccreditationPage as default, metadata };
+export { CompliancePage as default, metadata };

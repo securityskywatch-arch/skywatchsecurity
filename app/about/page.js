@@ -227,7 +227,7 @@ function AboutPage() {
               Commercial Security Services Catalogue
             </h2>
             <p className="mx-auto mt-2 max-w-3xl text-sm text-base/75 dark:text-sage md:mx-0">
-              Explore our complete 18-service portfolio, with detailed deployment models and scope of works.
+              Explore our complete {serviceNavItems.length}-service portfolio, with detailed deployment models and scope of works.
             </p>
           </StaggerItem>
           <ul className="mt-10 grid grid-cols-1 gap-3 text-left sm:grid-cols-2 lg:grid-cols-3">

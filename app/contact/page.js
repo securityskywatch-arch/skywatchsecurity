@@ -18,17 +18,10 @@ const metadata = withCanonical({
     "Phone, WhatsApp, email and forms for SkyWatch Security Ltd. Registered address in Luton—no walk-in office."
 }, "/contact");
 
-function ContactPage({ searchParams }) {
-  const sent = searchParams?.sent;
+function ContactPage() {
   const successMessage =
     "Message sent successfully. Our operations team will contact you shortly.";
   const errorMessage = `Unable to send message right now. Please call our 24/7 operations desk directly on ${siteContact.phone.display}.`;
-  const initialStatus =
-    sent === "1"
-      ? { type: "success", message: successMessage }
-      : sent === "0"
-        ? { type: "error", message: errorMessage }
-        : null;
 
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 bg-secondary focus:outline-none dark:bg-base">
@@ -130,7 +123,7 @@ function ContactPage({ searchParams }) {
             className="brand-card brand-card-interactive space-y-4 p-8"
             action="/api/forms/contact"
             method="post"
-            initialStatus={initialStatus}
+            statusQueryParam="sent"
             successMessage={successMessage}
             errorMessage={errorMessage}
           >

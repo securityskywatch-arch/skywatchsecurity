@@ -473,9 +473,9 @@ function NavbarInner({ logoSrc }) {
             Why Choose Us
           </Link>
           <Link
-            href="/accreditation"
-            aria-current={pathname === "/accreditation" ? "page" : undefined}
-            className={desktopLinkClass(isActive("/accreditation"))}
+            href="/compliance"
+            aria-current={pathname === "/compliance" ? "page" : undefined}
+            className={desktopLinkClass(isActive("/compliance"))}
           >
             Compliance
           </Link>
@@ -641,8 +641,8 @@ function NavbarInner({ logoSrc }) {
                 Why Choose Us
               </Link>
               <Link
-                href="/accreditation"
-                aria-current={pathname === "/accreditation" ? "page" : undefined}
+                href="/compliance"
+                aria-current={pathname === "/compliance" ? "page" : undefined}
                 onClick={closeMobile}
                 className="block w-full min-w-0 rounded-md px-3 py-3 text-left text-sm font-medium leading-relaxed touch-manipulation text-[#1a1a1a] hover:bg-base/[0.06] dark:text-secondary dark:hover:bg-white/5"
               >

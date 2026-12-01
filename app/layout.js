@@ -11,7 +11,7 @@ const geistSans = localFont({
   weight: "100 900",
   display: "swap",
   preload: true,
-  adjustFontFallback: true
+  adjustFontFallback: "Arial"
 });
 
 const viewport = {

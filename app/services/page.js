@@ -60,7 +60,7 @@ function ServicesPage() {
                   Commercial security services shaped around your operational risk.
                 </h1>
                 <p className="mx-auto mt-6 max-w-none text-lg leading-relaxed text-sage md:mx-0">
-                  SkyWatch Security Ltd delivers 18 specialised commercial disciplines spanning static
+                  SkyWatch Security Ltd delivers {services.length} specialised commercial disciplines spanning static
                   guarding, key holding and alarm response, mobile patrols, construction compound protection,
                   concierge access, corporate facilities, CCTV monitoring, event safety, and logistics loss prevention.
                 </p>

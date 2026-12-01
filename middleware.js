@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 
 const REDIRECTS = {
+  // Legacy route redirects
+  "/accreditation": "/compliance",
+
   // Aliases redirecting to canonical service URLs
   "/services/manned-guarding": "/services/manned-security-guards",
   "/services/reception-concierge": "/services/concierge-security",

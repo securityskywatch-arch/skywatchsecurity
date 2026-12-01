@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -10,6 +11,7 @@ import {
   useRef,
   useState
 } from "react";
+import { useSearchParams } from "next/navigation";
 
 const ValidatedFormContext = createContext({
   isSubmitting: false,
@@ -41,11 +43,50 @@ function isElementValid(element) {
   return true;
 }
 
+function QueryParamStatusSync({
+  statusQueryParam,
+  successMessage,
+  errorMessage,
+  onSyncStatus
+}) {
+  const searchParams = useSearchParams();
+  const value = statusQueryParam ? searchParams.get(statusQueryParam) : null;
+
+  useEffect(() => {
+    if (value === "1") {
+      onSyncStatus({ type: "success", message: successMessage });
+    } else if (value === "0") {
+      onSyncStatus({ type: "error", message: errorMessage });
+    }
+  }, [value, successMessage, errorMessage, onSyncStatus]);
+
+  return null;
+}
+
+function SelectQueryParamSync({ queryParamName, selectRef }) {
+  const searchParams = useSearchParams();
+  const value = queryParamName ? searchParams.get(queryParamName) : null;
+
+  useEffect(() => {
+    const select = selectRef.current;
+    if (!select || !value) return;
+    const hasMatchingOption = Array.from(select.options).some(
+      (option) => option.value === value
+    );
+    if (hasMatchingOption) {
+      select.value = value;
+    }
+  }, [value, selectRef]);
+
+  return null;
+}
+
 function ValidatedForm({
   className = "",
   action,
   method = "post",
   initialStatus = null,
+  statusQueryParam = null,
   successMessage = "Submitted successfully.",
   errorMessage = "Unable to submit right now. Please try again or call our 24/7 desk.",
   children,
@@ -76,6 +117,11 @@ function ValidatedForm({
       statusRef.current.focus();
     }
   }, [initialType, initialMessage]);
+
+  const handleQueryStatus = useCallback((nextStatus) => {
+    setStatus(nextStatus);
+    setStatusVersion((v) => v + 1);
+  }, []);
 
   useEffect(() => {
     if (statusVersion > 0 && status && statusRef.current) {
@@ -206,6 +252,16 @@ function ValidatedForm({
         onSubmit={handleSubmit}
         {...props}
       >
+        {statusQueryParam ? (
+          <Suspense fallback={null}>
+            <QueryParamStatusSync
+              statusQueryParam={statusQueryParam}
+              successMessage={successMessage}
+              errorMessage={errorMessage}
+              onSyncStatus={handleQueryStatus}
+            />
+          </Suspense>
+        ) : null}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
@@ -291,30 +347,43 @@ function ValidatedSelect({
   id,
   name,
   errorId,
+  queryParamName = null,
   className = "",
   onChange,
   children,
   ...props
 }) {
   const { fieldErrors, syncFieldValidity } = useValidatedForm();
+  const selectRef = useRef(null);
   const hasError = Boolean(name && fieldErrors[name]);
   const resolvedErrorId = errorId || (id ? `${id}-error` : undefined);
 
   return (
-    <select
-      id={id}
-      name={name}
-      aria-invalid={hasError ? "true" : undefined}
-      aria-describedby={hasError ? resolvedErrorId : undefined}
-      className={`${className} ${hasError ? "border-red-600 dark:border-red-400" : ""}`.trim()}
-      onChange={(event) => {
-        syncFieldValidity(event.currentTarget);
-        onChange?.(event);
-      }}
-      {...props}
-    >
-      {children}
-    </select>
+    <>
+      {queryParamName ? (
+        <Suspense fallback={null}>
+          <SelectQueryParamSync
+            queryParamName={queryParamName}
+            selectRef={selectRef}
+          />
+        </Suspense>
+      ) : null}
+      <select
+        ref={selectRef}
+        id={id}
+        name={name}
+        aria-invalid={hasError ? "true" : undefined}
+        aria-describedby={hasError ? resolvedErrorId : undefined}
+        className={`${className} ${hasError ? "border-red-600 dark:border-red-400" : ""}`.trim()}
+        onChange={(event) => {
+          syncFieldValidity(event.currentTarget);
+          onChange?.(event);
+        }}
+        {...props}
+      >
+        {children}
+      </select>
+    </>
   );
 }
 

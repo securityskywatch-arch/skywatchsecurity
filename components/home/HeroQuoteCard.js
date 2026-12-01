@@ -63,6 +63,7 @@ function HeroQuoteCard({ initialStatus = null }) {
             method="post"
             aria-labelledby="hero-quote-heading"
             initialStatus={initialStatus}
+            statusQueryParam="hero_sent"
             successMessage={successMessage}
             errorMessage={errorMessage}
           >

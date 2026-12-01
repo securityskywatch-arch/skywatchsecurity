@@ -74,17 +74,10 @@ const textFields = [
   }
 ];
 
-function ApplyPage({ searchParams }) {
-  const sent = searchParams?.sent;
+function ApplyPage() {
   const successMessage =
     "Application submitted successfully. We will contact suitable candidates.";
   const errorMessage = `We could not submit your application right now. Please try again shortly or call our desk on ${siteContact.phone.display}.`;
-  const initialStatus =
-    sent === "1"
-      ? { type: "success", message: successMessage }
-      : sent === "0"
-        ? { type: "error", message: errorMessage }
-        : null;
 
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 bg-secondary px-4 py-14 focus:outline-none dark:bg-base sm:px-6 lg:px-8">
@@ -106,7 +99,7 @@ function ApplyPage({ searchParams }) {
             className="brand-card brand-card-interactive mt-10 space-y-5 p-6 sm:p-8"
             action="/api/forms/application"
             method="post"
-            initialStatus={initialStatus}
+            statusQueryParam="sent"
             successMessage={successMessage}
             errorMessage={errorMessage}
           >

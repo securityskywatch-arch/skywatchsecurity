@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { HeroQuoteCard } from "@/components/home/HeroQuoteCard";
+import { services } from "@/lib/services";
 import { siteContact } from "@/lib/siteContact";
 
 const heroServices = [
@@ -83,7 +84,7 @@ function Hero({ heroSent }) {
                 href="/services"
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sage/50 bg-base/[0.04] px-5 py-2.5 text-sm font-semibold text-base transition hover:border-primary/50 hover:bg-base/[0.07] hover:text-primary-text dark:border-white/25 dark:bg-white/[0.06] dark:text-white dark:hover:border-accent/60 dark:hover:bg-white/[0.1] dark:hover:text-accent"
               >
-                Explore All 18 Services
+                Explore All {services.length} Services
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
               <Link

@@ -17,18 +17,10 @@ const metadata = withCanonical({
     "Request a commercial security quote for guarding, key holding or patrols in Luton, Bedfordshire and London."
 }, "/quote");
 
-function QuotePage({ searchParams }) {
-  const sent = searchParams?.sent;
-  const initialService = searchParams?.service ?? "";
+function QuotePage() {
   const successMessage =
     "Quote request sent successfully. Our operations desk will review and contact you shortly.";
   const errorMessage = `We could not send your quote request right now. Please call our operations desk directly on ${siteContact.phone.display}.`;
-  const initialStatus =
-    sent === "1"
-      ? { type: "success", message: successMessage }
-      : sent === "0"
-        ? { type: "error", message: errorMessage }
-        : null;
 
   return (
     <main id="main-content" tabIndex={-1} className="flex-1 bg-secondary px-4 py-16 focus:outline-none dark:bg-base sm:px-6 lg:px-8">
@@ -55,7 +47,7 @@ function QuotePage({ searchParams }) {
             className="brand-card brand-card-interactive mt-10 space-y-6 p-6 sm:p-8"
             action="/api/forms/quote"
             method="post"
-            initialStatus={initialStatus}
+            statusQueryParam="sent"
             successMessage={successMessage}
             errorMessage={errorMessage}
           >
@@ -143,8 +135,9 @@ function QuotePage({ searchParams }) {
                 id="service"
                 name="service"
                 required={true}
+                queryParamName="service"
                 className="mt-2 w-full rounded-lg border border-sage/50 bg-secondary px-3 py-2.5 text-base outline-none focus:border-primary focus-visible:ring-2 ring-[#5C3D06] dark:bg-base dark:text-secondary dark:ring-accent"
-                defaultValue={initialService}
+                defaultValue=""
               >
                 <option value="" disabled={true}>
                   Select a commercial security service
