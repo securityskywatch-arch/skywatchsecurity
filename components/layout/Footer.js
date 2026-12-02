@@ -1,5 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { CookiePreferencesButton } from "@/components/analytics/CookieConsentBanner";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { FooterNavLink } from "@/components/layout/FooterNavLink";
 import { siteContact } from "@/lib/siteContact";
@@ -82,11 +83,14 @@ function Footer() {
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsx("div", { className: "border-t border-sage/25 dark:border-sage/20", children: /* @__PURE__ */ jsx("div", { className: "mx-auto flex max-w-page items-center justify-between px-4 py-6 text-xs text-[#5c574c] sm:px-6 lg:px-8 dark:text-sage", children: /* @__PURE__ */ jsxs("p", { children: [
-      "\xA9 ",
-      (/* @__PURE__ */ new Date()).getFullYear(),
-      " SkyWatch Security Ltd. All rights reserved."
-    ] }) }) })
+    /* @__PURE__ */ jsx("div", { className: "border-t border-sage/25 dark:border-sage/20", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-[#5c574c] sm:px-6 lg:px-8 dark:text-sage", children: [
+      /* @__PURE__ */ jsxs("p", { children: [
+        "\xA9 ",
+        (/* @__PURE__ */ new Date()).getFullYear(),
+        " SkyWatch Security Ltd. All rights reserved."
+      ] }),
+      /* @__PURE__ */ jsx(CookiePreferencesButton, { className: "inline-flex min-h-[44px] items-center underline underline-offset-2 transition hover:text-primary-text sm:min-h-[24px] dark:hover:text-accent" })
+    ] }) })
   ] });
 }
 export {

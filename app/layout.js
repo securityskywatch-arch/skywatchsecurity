@@ -1,5 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import localFont from "next/font/local";
+import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { AppShell } from "@/components/shell/AppShell";
 import { ThemeContextProvider } from "@/context/ThemeContext";
 import { rootGraph } from "@/lib/schema";
@@ -62,6 +63,7 @@ function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} flex min-h-dvh min-w-0 flex-col font-sans antialiased overflow-x-clip`}
       >
+        <GoogleTag />
         <ThemeContextProvider>
           <AppShell>
             <script

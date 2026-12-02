@@ -1,4 +1,5 @@
 import { MotionConfig } from "framer-motion";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 import { SiteLoader } from "@/components/brand/SiteLoader";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -21,6 +22,7 @@ function AppShell({ children }) {
         {children}
       </div>
       <WhatsAppButton />
+      <CookieConsentBanner />
       <Footer />
     </MotionConfig>
   );

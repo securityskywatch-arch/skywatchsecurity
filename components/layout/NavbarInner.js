@@ -285,7 +285,7 @@ function NavbarInner({ logoSrc }) {
     // Mark background content (<main>, top-level <footer>, quick contact <aside>, floating WhatsApp CTA) inert + aria-hidden
     const bgTargets = Array.from(
       document.querySelectorAll(
-        'main, body > footer, aside[aria-label="Quick contact"], a[aria-label*="WhatsApp"]'
+        'main, body > footer, aside[aria-label="Quick contact"], aside[aria-label="Cookie consent"], a[aria-label*="WhatsApp"]'
       )
     );
     const prevStates = bgTargets.map((el) => ({
