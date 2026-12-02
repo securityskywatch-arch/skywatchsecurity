@@ -6,11 +6,11 @@ import { siteContact } from "@/lib/siteContact";
 
 const heroServices = [
   "Static Site & Perimeter Guarding",
-  "Key Holding & Alarm Response",
+  "Commercial Keyholding & Alarm Attendance",
   "Mobile Vehicle Patrols",
-  "Construction Compound Security",
-  "Concierge Security & Access Desks",
-  "Corporate Headquarters Security",
+  "Construction Compound Protection",
+  "Front-of-House Security & Access Control",
+  "Corporate Building Protection",
   "CCTV & Remote Surveillance",
   "Logistics Hub & Warehouse Security",
 ];

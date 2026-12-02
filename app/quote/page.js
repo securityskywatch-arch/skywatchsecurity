@@ -143,18 +143,18 @@ function QuotePage() {
                   Select a commercial security service
                 </option>
                 <option value="manned-security-guards">Static Site & Perimeter Guarding</option>
-                <option value="key-holding-alarm-response">Key Holding & Rapid Alarm Response</option>
+                <option value="key-holding-alarm-response">Commercial Keyholding & Alarm Attendance</option>
                 <option value="mobile-patrols">Mobile Vehicle Patrols</option>
-                <option value="construction-security">Construction Site & Plant Security</option>
-                <option value="concierge-security">Concierge Security & Access Desks</option>
-                <option value="corporate-security">Corporate Headquarters Security</option>
+                <option value="construction-security">Construction Compound Protection</option>
+                <option value="concierge-security">Front-of-House Security & Access Control</option>
+                <option value="corporate-security">Corporate Building Protection</option>
                 <option value="cctv-monitoring">CCTV & Remote Surveillance</option>
-                <option value="event-security">Event Safety & Crowd Management</option>
+                <option value="event-security">Event Security & Stewarding</option>
                 <option value="industrial-warehouse">Logistics Hub & Warehouse Loss Prevention</option>
                 <option value="commercial-security">Commercial Estate & Facility Protection</option>
                 <option value="retail-security">Retail Store Security & Loss Prevention</option>
                 <option value="door-supervision">Licensed Venue & Door Management</option>
-                <option value="educational-campus">Educational Institution & Campus Safety</option>
+                <option value="educational-campus">School & Education Security</option>
                 <option value="dog-handling">K9 Patrol & Canine Deterrence Teams</option>
                 <option value="close-protection">Executive Escort & Close Protection</option>
                 <option value="blended">Multiple / Blended Security Services</option>
